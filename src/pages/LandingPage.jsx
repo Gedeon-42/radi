@@ -81,8 +81,8 @@ function Navbar() {
             <Layers3 size={23} />
           </div>
           <span className="text-xl font-bold tracking-tight text-slate-900">
-            Radi<span className="text-indigo-600">tech</span>
-            <span className="text-slate-400">.</span>
+            Radi
+         
           </span>
         </a>
 
