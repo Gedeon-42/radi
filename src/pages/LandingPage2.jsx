@@ -220,9 +220,9 @@ function DashboardMockup() {
 
   return (
     <div className="relative mx-auto mt-20 max-w-5xl">
-      <div aria-hidden className="absolute -inset-6 rounded-[2rem] bg-gradient-to-r from-indigo-600/20 via-violet-600/10 to-fuchsia-600/20 blur-2xl" />
+      <div aria-hidden className="absolute -inset-6 rounded-[2rem] bg-gradient-to-r from-indigo-600/20 via-violet-600/10 to-fuchsia-600/20 " />
 
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-2xl shadow-black/50 backdrop-blur">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 backdrop-blur">
         {/* Browser bar */}
         <div className="flex items-center gap-2 border-b border-white/5 bg-white/[0.03] px-4 py-3">
           <span className="h-3 w-3 rounded-full bg-rose-500/80" />
