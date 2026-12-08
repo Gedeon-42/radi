@@ -493,22 +493,22 @@ function MultiBranch() {
             <span className="inline-flex items-center rounded-full border border-cyan-400/20 bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-300">
               Multi-branch management
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight  sm:text-4xl">
               One dashboard. Every branch. Zero spreadsheets.
             </h2>
-            <p className="mt-4 text-lg text-slate-400">
+            <p className="mt-4 text-lg text-slate-700">
               Whether you run two shops or twenty, every location gets its own inventory,
               staff and pricing — while you watch it all from a single screen.
             </p>
             <ul className="mt-6 space-y-3">
               {bullets.map((b) => (
-                <li key={b} className="flex items-start gap-2.5 text-sm text-slate-300">
-                  <I d={PATHS.check} className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <li key={b} className="flex items-start gap-2.5  text-slate-600">
+                  <I d={PATHS.check} className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                   {b}
                 </li>
               ))}
             </ul>
-            <a href="#pricing" className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-indigo-300 hover:text-indigo-200">
+            <a href="#pricing" className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold ">
               See plans
               <I d={PATHS.arrow} className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
@@ -517,7 +517,7 @@ function MultiBranch() {
           <div className="relative">
             <div aria-hidden className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 blur-2xl" />
             <div className="relative space-y-4">
-              <div className="flex items-center justify-between rounded-2xl border border-indigo-500/30 bg-gradient-to-r from-indigo-500/15 to-fuchsia-500/15 p-5">
+              <div className="flex items-center justify-between rounded-2xl border border-indigo-500/30 bg-slate-900/70 p-5">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">All branches combined</p>
                   <p className="mt-1 text-2xl font-extrabold text-white">$40,680</p>
@@ -525,16 +525,16 @@ function MultiBranch() {
                 <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">+11.2% today</span>
               </div>
               {branches.map((b) => (
-                <div key={b.name} className="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-900/70 p-5">
+                <div key={b.name} className="flex items-center justify-between rounded-2xl border border-gray/10 p-5">
                   <div className="flex items-center gap-3">
                     <span className={`h-2.5 w-2.5 rounded-full ${b.up ? "bg-emerald-400" : "bg-rose-400"}`} />
                     <div>
-                      <p className="text-sm font-semibold text-white">{b.name}</p>
-                      <p className="text-xs text-slate-500">{b.orders}</p>
+                      <p className="text-sm font-semibold">{b.name}</p>
+                      <p className="text-xs text-slate-700">{b.orders}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-bold text-white">{b.sales}</p>
+                    <p className="text-sm font-bold">{b.sales}</p>
                     <p className={`text-xs font-medium ${b.up ? "text-emerald-400" : "text-rose-400"}`}>{b.trend}</p>
                   </div>
                 </div>
@@ -594,7 +594,7 @@ function Pricing() {
         />
 
         <div className="mt-8 flex items-center justify-center gap-3">
-          <span className={`text-sm font-medium ${!annual ? "text-white" : "text-slate-400"}`}>Monthly</span>
+          <span className={`text-sm font-medium ${!annual ? "text-slate-800" : "text-slate-400"}`}>Monthly</span>
           <button
             type="button"
             onClick={() => setAnnual(!annual)}
@@ -603,8 +603,8 @@ function Pricing() {
           >
             <span className={`inline-block h-5 w-5 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 shadow transition-transform duration-300 ${annual ? "translate-x-8" : "translate-x-1"}`} />
           </button>
-          <span className={`text-sm font-medium ${annual ? "text-white" : "text-slate-400"}`}>Yearly</span>
-          <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">Save 20%</span>
+          <span className={`text-sm font-medium ${annual ? "text-slate-900" : "text-slate-800"}`}>Yearly</span>
+          <span className="rounded-full  px-2.5 py-0.5 text-xs font-semibold text-emerald-300">Save 20%</span>
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -618,25 +618,25 @@ function Pricing() {
                   Most popular
                 </span>
               )}
-              <h3 className="text-lg font-semibold text-white">{p.name}</h3>
-              <p className="mt-1 text-sm text-slate-400">{p.tagline}</p>
+              <h3 className="text-lg font-semibold">{p.name}</h3>
+              <p className="mt-1 text-sm text-slate-800">{p.tagline}</p>
               <div className="mt-5 flex items-baseline gap-1">
                 {p.monthly ? (
                   <>
-                    <span className="text-4xl font-extrabold text-white">${annual ? p.annual : p.monthly}</span>
-                    <span className="text-sm text-slate-400">/month</span>
+                    <span className="text-4xl font-extrabold ">${annual ? p.annual : p.monthly}</span>
+                    <span className="text-sm text-slate-900">/month</span>
                   </>
                 ) : (
-                  <span className="text-4xl font-extrabold text-white">Custom</span>
+                  <span className="text-4xl font-extrabold">Custom</span>
                 )}
               </div>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1  text-slate-800">
                 {p.monthly ? (annual ? "Billed annually" : "Billed monthly") : "Tailored to your business"}
               </p>
               <ul className="mt-6 flex-1 space-y-2.5">
                 {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-slate-300">
-                    <I d={PATHS.check} className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
+                  <li key={f} className="flex items-start gap-2 text-sm text-slate-700">
+                    <I d={PATHS.check} className="mt-0.5 h-4 w-4 shrink-0 " />
                     {f}
                   </li>
                 ))}
@@ -669,13 +669,13 @@ function FAQ() {
                 onClick={() => setOpen(open === i ? -1 : i)}
                 className="flex w-full items-center justify-between px-6 py-5 text-left"
               >
-                <span className="font-medium text-white">{f.q}</span>
-                <span className={`ml-4 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-lg leading-none text-slate-300 transition-transform duration-300 ${open === i ? "rotate-45" : ""}`}>
+                <span className="font-medium ">{f.q}</span>
+                <span className={`ml-4 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-lg leading-none  transition-transform duration-300 ${open === i ? "rotate-45" : ""}`}>
                   +
                 </span>
               </button>
               {open === i && (
-                <p className="px-6 pb-6 text-sm leading-relaxed text-slate-400">{f.a}</p>
+                <p className="px-6 pb-6 leading-relaxed text-slate-700">{f.a}</p>
               )}
             </div>
           ))}
@@ -690,13 +690,13 @@ function CTA() {
   return (
     <section className="pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-600/25 via-slate-900 to-fuchsia-600/25 px-6 py-16 text-center sm:px-16 sm:py-20">
+        <div className="relative overflow-hidden rounded-3xl border border-white/10   px-6 py-16 text-center sm:px-16 sm:py-20">
           <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-indigo-500/20 blur-3xl" />
           <div className="relative">
-            <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight  sm:text-4xl">
               Ready to run your business on autopilot?
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-slate-300">
+            <p className="mx-auto mt-4 max-w-xl text-slate-700">
               Join 12,000+ businesses saving 20+ hours a week on orders, inventory and payments.
               Set up in a day — see results this week.
             </p>
@@ -704,7 +704,7 @@ function CTA() {
               <a href="#pricing" className="rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:shadow-xl">
                 Start free trial
               </a>
-              <a href="#faq" className="rounded-xl border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">
+              <a href="#faq" className="rounded-xl border border-white/20 px-7 py-3.5 text-sm font-semibold transition hover:bg-white/10">
                 Talk to sales
               </a>
             </div>
@@ -773,7 +773,7 @@ function Footer() {
 /* ================================== APP =================================== */
 export default function LandingPage2() {
   return (
-    <div className="min-h-screen bg-[#FFFFFF] font-sans text-slate-800 antialiased ">
+    <div className="min-h-screen bg-white font-sans text-slate-800 antialiased ">
       <Navbar />
       <main>
         <Hero />
@@ -781,7 +781,7 @@ export default function LandingPage2() {
         <Features />
         <HowItWorks />
         <MultiBranch />
-        <Testimonials />
+        {/* <Testimonials /> */}
         <Pricing />
         <FAQ />
         <CTA />
