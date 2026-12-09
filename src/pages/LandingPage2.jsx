@@ -825,12 +825,12 @@ function Pricing() {
         <SectionHeading
           eyebrow="Pricing"
           title="Simple pricing that scales with you"
-          sub="Start free. Upgrade when you grow. No hidden fees, ever."
+          
         />
 
         <div className="mt-8 flex items-center justify-center gap-3">
           <span
-            className={`text-sm font-medium ${!annual ? "text-slate-800" : "text-slate-400"}`}
+            className={`text-sm font-medium ${!annual ? "text-slate-800" : "text-slate-700"}`}
           >
             Monthly
           </span>
@@ -849,7 +849,7 @@ function Pricing() {
           >
             Yearly
           </span>
-          <span className="rounded-full  px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+          <span className="rounded-full  px-2.5 py-0.5  font-semibold text-emerald-400">
             Save 20%
           </span>
         </div>
@@ -861,11 +861,11 @@ function Pricing() {
               className={`relative flex flex-col rounded-2xl border p-7 ${
                 p.popular
                   ? "border-indigo-500/50 bg-gradient-to-b from-indigo-500/15 to-transparent shadow-xl shadow-indigo-500/10"
-                  : "border-white/10 bg-white/[0.03]"
+                  : "border-gray-300 ]"
               }`}
             >
               {p.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-3 py-1 text-xs font-semibold text-white">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-orange-500 to-orange-700 px-3 py-1 text-xs font-semibold text-white">
                   Most popular
                 </span>
               )}
@@ -905,8 +905,8 @@ function Pricing() {
                 href="#top"
                 className={`mt-7 inline-flex justify-center rounded-xl px-5 py-3 text-sm font-semibold transition ${
                   p.popular
-                    ? "bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50"
-                    : "border border-white/15 bg-white/5 text-white hover:bg-white/10"
+                    ? "bg-gradient-to-r from-orange-500 to-orange-700 text-white shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50"
+                    : "border border-gray-600 bg-gray-700 text-white hover:bg-gray-600"
                 }`}
               >
                 {p.cta}
@@ -923,7 +923,7 @@ function Pricing() {
 function FAQ() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="faq" className="py-24">
+    <section id="faq" className="py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="FAQ"
@@ -934,11 +934,11 @@ function FAQ() {
           {FAQS.map((f, i) => (
             <div
               key={f.q}
-              className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
+              className="overflow-hidden rounded-2xl cursor-pointer border border-grey-200 bg-gray-100"
             >
               <button
                 onClick={() => setOpen(open === i ? -1 : i)}
-                className="flex w-full items-center justify-between px-6 py-5 text-left"
+                className="flex w-full items-center cursor-pointer justify-between px-6 py-5 text-left"
               >
                 <span className="font-medium ">{f.q}</span>
                 <span
@@ -964,17 +964,17 @@ function FAQ() {
 function CTA() {
   return (
     <section className="pb-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10   px-6 py-16 text-center sm:px-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4  sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-r from-orange-400 to-orange-500  px-6 py-16 text-center sm:px-16 sm:py-20">
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-indigo-500/20 blur-3xl"
+            className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-omrange-500 blur-3xl"
           />
           <div className="relative">
             <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight  sm:text-4xl">
               Ready to run your business on autopilot?
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-slate-700">
+            <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed ">
               Join 12,000+ businesses saving 20+ hours a week on orders,
               inventory and payments. Set up in a day — see results this week.
             </p>
@@ -983,18 +983,11 @@ function CTA() {
                 href="#pricing"
                 className="rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:shadow-xl"
               >
-                Start free trial
+                talk to sales
               </a>
-              <a
-                href="#faq"
-                className="rounded-xl border border-white/20 px-7 py-3.5 text-sm font-semibold transition hover:bg-white/10"
-              >
-                Talk to sales
-              </a>
+            
             </div>
-            <p className="mt-4 text-xs text-slate-400">
-              Free 14-day trial · No credit card required
-            </p>
+           
           </div>
         </div>
       </div>
@@ -1080,7 +1073,7 @@ function Footer() {
         </div>
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
           <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} Branchly Inc. All rights reserved.
+            © {new Date().getFullYear()} Radditech. All rights reserved.
           </p>
        
         </div>
