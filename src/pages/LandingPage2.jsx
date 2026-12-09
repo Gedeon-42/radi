@@ -185,8 +185,8 @@ const PLANS = [
   {
     name: "Starter",
     tagline: "For single-location shops getting started",
-    monthly: 29,
-    annual: 23,
+    monthly: 25000,
+    annual: 25000,
     features: [
       "1 branch",
       "Up to 3 staff accounts",
@@ -199,8 +199,8 @@ const PLANS = [
   {
     name: "Growth",
     tagline: "For growing brands with multiple outlets",
-    monthly: 79,
-    annual: 63,
+    monthly: 35000,
+    annual: 35000,
     popular: true,
     features: [
       "Up to 5 branches",
@@ -219,7 +219,7 @@ const PLANS = [
     annual: null,
     features: [
       "Unlimited branches",
-      "Custom integrations & API",
+      
       "Dedicated account manager",
       "Advanced security & audit logs",
       "Onboarding & training",
@@ -490,25 +490,24 @@ function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-36 pb-24 sm:pt-44">
       {/* Background glows */}
-      {/* <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-gray-200/20 blur-3xl" />
         <div className="absolute top-40 -left-40 h-96 w-96 rounded-full bg-fuchsia-600/10 blur-3xl" />
         <div className="absolute top-40 -right-40 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
-      </div> */}
+      </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="mt-6 text-4xl font-extrabold tracking-tight  sm:text-4xl lg:text-6xl">
-            Your entire business.{" "}
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="mt-6 text-3xl font-extrabold tracking-tight  sm:text-4xl lg:text-5xl">
+            Run your business smarter.{" "}
             <span className="bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 bg-clip-text text-transparent">
-              One dashboard.
+              Everything in one system.
             </span>
           </h1>
 
+
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed">
-            Branchly unifies orders, inventory, staff, payments and reporting
-            across every branch — so you always know what's selling, what's
-            running low, and who owes what.
+RaddiTech brings point of sale, inventory management, sales tracking, payments, invoicing and business reporting together in one easy-to-use platform.
           </p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -822,31 +821,7 @@ function Pricing() {
           
         />
 
-        <div className="mt-8 flex items-center justify-center gap-3">
-          <span
-            className={`text-sm font-medium ${!annual ? "text-slate-800" : "text-slate-700"}`}
-          >
-            Monthly
-          </span>
-          <button
-            type="button"
-            onClick={() => setAnnual(!annual)}
-            aria-label="Toggle billing period"
-            className="relative inline-flex h-7 w-14 items-center rounded-full bg-white/10 transition"
-          >
-            <span
-              className={`inline-block h-5 w-5 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 shadow transition-transform duration-300 ${annual ? "translate-x-8" : "translate-x-1"}`}
-            />
-          </button>
-          <span
-            className={`text-sm font-medium ${annual ? "text-slate-900" : "text-slate-800"}`}
-          >
-            Yearly
-          </span>
-          <span className="rounded-full  px-2.5 py-0.5  font-semibold text-emerald-400">
-            Save 20%
-          </span>
-        </div>
+       
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {PLANS.map((p) => (
@@ -868,8 +843,8 @@ function Pricing() {
               <div className="mt-5 flex items-baseline gap-1">
                 {p.monthly ? (
                   <>
-                    <span className="text-4xl font-extrabold ">
-                      ${annual ? p.annual : p.monthly}
+                    <span className="text-3xl font-bold ">
+                      {annual ? p.annual : p.monthly} Rwf
                     </span>
                     <span className="text-sm text-slate-900">/month</span>
                   </>
@@ -877,13 +852,13 @@ function Pricing() {
                   <span className="text-4xl font-extrabold">Custom</span>
                 )}
               </div>
-              <p className="mt-1  text-slate-800">
+              {/* <p className="mt-1  text-slate-800">
                 {p.monthly
                   ? annual
                     ? "Billed annually"
                     : "Billed monthly"
                   : "Tailored to your business"}
-              </p>
+              </p> */}
               <ul className="mt-6 flex-1 space-y-2.5">
                 {p.features.map((f) => (
                   <li
@@ -1008,10 +983,10 @@ function Footer() {
       name: "X",
       d: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z",
     },
-    {
-      name: "GitHub",
-      d: "M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z",
-    },
+    // {
+    //   name: "GitHub",
+    //   d: "M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z",
+    // },
     {
       name: "LinkedIn",
       d: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.554V9h3.565v11.452Z",
@@ -1019,12 +994,12 @@ function Footer() {
   ];
 
   return (
-    <footer className="border-t border-white/5 bg-slate-950">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="border-t bg-gray-100 border-gray-200">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <Logo />
-            <p className="mt-4 max-w-xs text-sm text-slate-400">
+            <p className="mt-4 max-w-xs  text-slate-900">
               The all-in-one platform for orders, inventory, staff, payments and
               multi-branch growth.
             </p>
@@ -1034,7 +1009,7 @@ function Footer() {
                   key={s.name}
                   href="#top"
                   aria-label={s.name}
-                  className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-slate-400 transition hover:border-white/25 hover:text-white"
+                  className="grid h-10 w-10 place-items-center rounded-lg border border-gray-200 text-slate-900 transition hover:border-white/25 hover:text-white"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -1049,13 +1024,13 @@ function Footer() {
           </div>
           {cols.map((c) => (
             <div key={c.title}>
-              <h4 className="text-sm font-semibold text-white">{c.title}</h4>
+              <h4 className="text-lg font-semibold text-slate-900">{c.title}</h4>
               <ul className="mt-4 space-y-2.5">
                 {c.links.map((l) => (
                   <li key={l}>
                     <a
                       href="#top"
-                      className="text-sm text-slate-400 transition hover:text-white"
+                      className=" text-slate-900 transition"
                     >
                       {l}
                     </a>
