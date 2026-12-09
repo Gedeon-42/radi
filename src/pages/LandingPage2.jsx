@@ -254,7 +254,7 @@ const FAQS = [
 /* =============================== SHARED =================================== */
 const Logo = () => (
   <a href="#top" className="flex items-center gap-2.5">
-    <img src="/images/logo.png" className="h-10 w-20 object-cover" alt="" />
+    <img src="/images/logo3.png" className="h-15 w-25 object-cover" alt="" />
   </a>
 );
 
@@ -274,15 +274,15 @@ const SectionHeading = ({ eyebrow, title, sub }) => (
 function Navbar() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="fixed inset-x-0 z-50 bg-white top-0 border-b border-gray-100">
+      <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
         <div className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-medium  transition hover:text-white"
+              className=" font-medium  transition hover:text-gray-700"
             >
               {l.label}
             </a>
@@ -304,24 +304,18 @@ function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-white/5 bg-slate-950/95 px-4 py-4 md:hidden">
+        <div className="border-t border-white/5 bg-gray-200 px-4 py-4 md:hidden">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white"
+              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-800"
             >
               {l.label}
             </a>
           ))}
-          <a
-            href="#pricing"
-            onClick={() => setOpen(false)}
-            className="mt-3 block rounded-lg bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-4 py-2.5 text-center text-sm font-semibold text-white"
-          >
-            Get started free
-          </a>
+        
         </div>
       )}
     </header>
