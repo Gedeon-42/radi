@@ -48,7 +48,7 @@ const PATHS = {
 function Navbar() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 z-50 bg-white top-0 border-b border-gray-100">
+    <header className=" inset-x-0 z-50 bg-white top-0 border-b border-gray-100">
       <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
         <div className="hidden items-center gap-8 md:flex">

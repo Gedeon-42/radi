@@ -2,7 +2,7 @@
 
 const Logo = () => (
   <a href="#top" className="flex items-center gap-2.5">
-    <img src="/images/logo3.png" className="h-15 w-25 object-cover" alt="" />
+    <img src="/images/logo4.png" className="h-12 w-20 object-cover" alt="" />
   </a>
 );
 

@@ -37,7 +37,7 @@ const PATHS = {
 
 function FeatureCard({ f }) {
   return (
-    <div className="group relative rounded-2xl border border-white/10  p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.06]">
+    <div className="group relative rounded-2xl border border-grey-100  p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20">
       <div
         className={`mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${f.gradient} text-white shadow-lg ${f.glow}`}
       >

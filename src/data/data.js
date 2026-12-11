@@ -113,3 +113,74 @@ export const STEPS = [
     desc: "Orders, stock, staff and payments update in real time across every branch, automatically.",
   },
 ];
+
+export const FAQS = [
+  {
+    q: "Do I need special hardware?",
+    a: "No. Radditec POS runs in the browser on tablets, phones and laptops you already have. Receipts print on standard 80 mm or 58 mm thermal printers.",
+  },
+  {
+    q: "Are receipts EBM fiscal receipts?",
+    a: "No. Radditec POS receipts are for your guests and your records. Keep issuing fiscal receipts from your EBM as RRA requires.",
+  },
+  {
+    q: "How does payment tracking work?",
+    a: "Record cash, card, wallet or credit sales. Partial payments are tracked against each invoice, and automated reminders are sent for overdue amounts — so you always know exactly who owes what.",
+  },
+  {
+    q: "Can my staff have limited access?",
+    a: "Absolutely. Role-based permissions let cashiers sell, managers approve refunds and purchases, and owners see everything — including audit logs of every action.",
+  },
+  {
+    q: "What happens when the trial ends?",
+    a: "You can continue using Radditec POS by subscribing to a plan. Your data will remain intact, and you can pick up right where you left off.",
+  },
+];
+
+
+export const PLANS = [
+  {
+    name: "Starter",
+    tagline: "For single-location shops getting started",
+    monthly: 25000,
+    annual: 25000,
+    features: [
+      "1 branch",
+      "Up to 3 staff accounts",
+      "Order & inventory management",
+      "Standard business reports",
+      "Email support",
+    ],
+    cta: "Start free trial",
+  },
+  {
+    name: "Growth",
+    tagline: "For growing brands with multiple outlets",
+    monthly: 35000,
+    annual: 35000,
+    popular: true,
+    features: [
+      "Up to 5 branches",
+      "Unlimited staff & role permissions",
+      "Advanced business reports",
+      "Payment tracking & reminders",
+      "Multi-branch dashboard",
+      "Priority chat support",
+    ],
+    cta: "Start free trial",
+  },
+  {
+    name: "Enterprise",
+    tagline: "For chains that need custom control",
+    monthly: null,
+    annual: null,
+    features: [
+      "Unlimited branches",
+      
+      "Dedicated account manager",
+      "Advanced security & audit logs",
+      "Onboarding & training",
+    ],
+    cta: "Talk to sales",
+  },
+];

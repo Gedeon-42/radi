@@ -62,9 +62,8 @@ const tables = [
   { id: "T01", seats: 2, status: "occupied" },
   { id: "T02", seats: 4, status: "available" },
   { id: "T03", seats: 4, status: "occupied" },
-  { id: "T04", seats: 2, status: "reserved" },
-  { id: "T05", seats: 6, status: "available" },
-  { id: "T06", seats: 4, status: "occupied" },
+ 
+
 ];
 
 
@@ -97,7 +96,7 @@ function StatCard({ stat }) {
   const theme = colors[stat.color];
 
   return (
-    <div className="relative min-w-0 rounded-2xl border border-[#eaeae7] bg-white p-2">
+    <div className="relative min-w-0 sm:hidden rounded-2xl border border-[#eaeae7] bg-white p-2">
       <div className="mb-4 flex items-center justify-between">
         <div className={`flex h-8 w-8 items-center justify-center rounded-xl ${theme.icon}`}>
           <Icon size={20} />
@@ -136,39 +135,6 @@ function StatCard({ stat }) {
         <span className="text-gray-400">{stat.description}</span>
       </div>
 
-      {stat.chart && (
-        <svg
-          viewBox="0 0 180 42"
-          className="absolute bottom-5 right-4 h-10 w-[42%]"
-          fill="none"
-        >
-          <path
-            d={stat.chart}
-            stroke={theme.line}
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        </svg>
-      )}
-
-      {stat.title === "Table occupancy" && (
-        <div className="mt-4 h-[5px] overflow-hidden rounded-full bg-[#edf0eb]">
-          <div className="h-full w-[76%] rounded-full bg-[#79a580]" />
-        </div>
-      )}
-
-      {stat.title === "Inventory alerts" && (
-        <div className="mt-3 flex justify-end gap-1">
-          {Array.from({ length: 16 }).map((_, i) => (
-            <span
-              key={i}
-              className={`h-1.5 w-1.5 rounded-full ${
-                i < 3 ? "bg-[#ed9678]" : "bg-[#e5e5e2]"
-              }`}
-            />
-          ))}
-        </div>
-      )}
     </div>
   );
 }
@@ -177,8 +143,8 @@ function RevenueChart() {
   return (
     <div className="mt-7">
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <span className="text-[28px] font-bold text-[#202124]">
-          250000
+        <span className="text-[18px] font-bold text-[#202124]">
+          250000 Rwf
         </span>
         <span className="flex items-center gap-1 text-xs font-semibold text-green-600">
           <TrendingUp size={16} /> 12.8%
@@ -233,9 +199,7 @@ function RevenueOverview() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-bold text-[#202124]">Revenue overview</h2>
-          <p className="mt-2 text-sm text-gray-500">
-            Track your sales performance over time
-          </p>
+        
         </div>
 
         <button className="flex items-center gap-2 rounded-lg border border-[#e8e8e4] px-3 py-2.5 text-xs text-gray-500 hover:bg-gray-50">
@@ -313,14 +277,13 @@ function TableFloor() {
 
 export default function Dashboard() {
   return (
-    <div className="min-h-screen bg-slate-800 rounded-lg mt-20 text-[#202124]">
+    <div className="bg-slate-600 rounded-lg  text-[#202124]">
     
-
-      <main className=" min-h-screen px-2  py-7 sm:px-2 lg:px-10">
+      <main className=" px-2  py-7 sm:px-2 lg:px-10">
         <div className="mx-auto max-w-[1600px]">
          
           {/* Dashboard statistics */}
-          <section className="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <section className="mb-6 grid grid-cols-1 gap-5  sm:grid-cols-2 xl:grid-cols-4">
             {stats.map((stat) => (
               <StatCard key={stat.title} stat={stat} />
             ))}
