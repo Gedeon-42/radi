@@ -94,3 +94,22 @@ export const PATHS = {
   sparkles:
     "M9.813 15.904 9.75 15.75l-.563-.562a3.75 3.75 0 0 0-2.25-2.25l-.562-.563.562-.562a3.75 3.75 0 0 0 2.25-2.25l.563-.563.562.563a3.75 3.75 0 0 0 2.25 2.25l.563.562-.563.563a3.75 3.75 0 0 0-2.25 2.25l-.562.562ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z",
 };
+
+
+export const STEPS = [
+  {
+    n: "01",
+    title: "Connect your branches",
+    desc: "Add each location in minutes. Import products, prices and taxes from a spreadsheet or your existing tool.",
+  },
+  {
+    n: "02",
+    title: "Invite your team",
+    desc: "Assign roles and permissions — cashiers sell, managers approve, owners see everything.",
+  },
+  {
+    n: "03",
+    title: "Sell & track everything",
+    desc: "Orders, stock, staff and payments update in real time across every branch, automatically.",
+  },
+];
