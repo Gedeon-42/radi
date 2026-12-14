@@ -149,7 +149,7 @@ export const PLANS = [
       "Up to 3 staff accounts",
       "Order & inventory management",
       "Standard business reports",
-      "Email support",
+     
     ],
     cta: "Start free trial",
   },
@@ -165,7 +165,7 @@ export const PLANS = [
       "Advanced business reports",
       "Payment tracking & reminders",
       "Multi-branch dashboard",
-      "Priority chat support",
+     
     ],
     cta: "Start free trial",
   },

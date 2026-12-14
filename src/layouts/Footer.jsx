@@ -8,10 +8,10 @@ function Footer() {
       links: ["features", "pricing", "how it works"],
     },
   
-    {
-      title: "contact",
-      links: ["hello@radditech.com"],
-    },
+    // {
+    //   title: "contact",
+    //   links: ["hello@radisolutions.com"],
+    // },
   ];
   const socials = [
     {
@@ -77,7 +77,7 @@ function Footer() {
         </div>
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
           <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} Radditech. All rights reserved.
+            © {new Date().getFullYear()} Radi Solutions ltd. All rights reserved.
           </p>
        
         </div>
