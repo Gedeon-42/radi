@@ -11,9 +11,9 @@ function Industries() {
             { icon: Store, t: "Supermarkets & shops" },
             { icon: UtensilsCrossed, t: "Restaurants & bars" },
             { icon: Pill, t: "Pharmacies" },
-            { icon: Shirt, t: "Boutiques & retail" },
+            { icon: Shirt, t: "retails" },
           ].map((i) => (
-            <div key={i.t} className="group rounded-2xl border p-8 transition hover:border-primary">
+            <div key={i.t} className="group rounded-2xl border border-primary p-8 transition hover:border-primary">
               <div className="grid h-14 w-14 place-items-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
                 <i.icon className="h-7 w-7" />
               </div>
