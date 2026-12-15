@@ -10,7 +10,7 @@ import Pricing from "./Components/Pricing";
 import CTA from "./Components/CTA";
 export default function LandingPage2() {
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-800 antialiased ">
+    <div className="min-h-screen bg-background font-sans text-foreground">
       <Navbar/>
       <main>
         <Hero />

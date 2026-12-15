@@ -1,506 +1,157 @@
-
+import { createFileRoute } from "@tanstack/react-router";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  BarChart3,
-  Boxes,
-  Check,
-  ChefHat,
-  ChevronRight,
-  Cloud,
-  CreditCard,
-  Layers3,
-  Menu,
-  MonitorSmartphone,
-  Package,
-  ShieldCheck,
-  ShoppingBag,
-  Store,
-  Users,
-  X,
-  Zap,
+  ShoppingCart, Boxes, Users, BarChart3, Receipt, Smartphone, ShieldCheck, Wifi,
+  Check, ArrowRight, Phone, Mail, MapPin, Store, UtensilsCrossed, Pill, Shirt,
 } from "lucide-react";
 
-import { useState } from "react";
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Radi Solutions Rwanda — POS, Inventory & Staff Management" },
+      { name: "description", content: "Run your shop, restaurant or pharmacy with one POS system: sales, inventory, staff, reports and Mobile Money." },
+      { property: "og:title", content: "Radi Solutions Rwanda — POS for growing businesses" },
+      { property: "og:description", content: "Sales, inventory, staff and reports in one simple POS system built for Rwanda." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+const btn = "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-110";
 
 const features = [
-  {
-    icon: ShoppingBag,
-    title: "Smart Order Management",
-    description:
-      "Manage dine-in, takeaway and other orders from one simple interface. Keep your daily operations organized.",
-  },
-  {
-    icon: Boxes,
-    title: "Inventory Management",
-    description:
-      "Track stock levels, manage ingredients, monitor stock movements and know what is available.",
-  },
-  {
-    icon: BarChart3,
-    title: "Business Reports",
-    description:
-      "Understand your sales, monitor performance and make better decisions with clear business reports.",
-  },
-  {
-    icon: Users,
-    title: "Staff Management",
-    description:
-      "Give your team the right access with roles for owners, managers, cashiers and waiters.",
-  },
-  {
-    icon: Store,
-    title: "Multi-Branch Management",
-    description:
-      "Manage multiple restaurant locations while keeping branch operations and stock organized.",
-  },
-  {
-    icon: CreditCard,
-    title: "Payment Tracking",
-    description:
-      "Record cash, mobile money and card payments. Keep track of payments and daily reconciliation.",
-  },
+  { icon: ShoppingCart, title: "Fast checkout", text: "Scan, sell and print receipts in seconds — cash, card or Mobile Money." },
+  { icon: Boxes, title: "Inventory management", text: "Live stock levels, low-stock alerts, suppliers and purchase orders." },
+  { icon: Users, title: "Staff management", text: "Roles, shifts, attendance and sales performance per employee." },
+  { icon: BarChart3, title: "Reports & analytics", text: "Daily sales, profit margins and best-sellers at a glance." },
+  { icon: Receipt, title: "EBM-ready invoicing", text: "Tax-compliant receipts and invoices ready for RRA requirements." },
+  { icon: Smartphone, title: "Mobile Money", text: "Accept MTN MoMo and Airtel Money directly at the counter." },
+  { icon: Wifi, title: "Works offline", text: "Keep selling when the internet drops; data syncs when you’re back." },
+  { icon: ShieldCheck, title: "Secure & backed up", text: "Your data is encrypted and backed up automatically every day." },
 ];
 
-const benefits = [
-  "Manage orders from one place",
-  "Monitor stock and inventory",
-  "Track sales and business performance",
-  "Manage staff and permissions",
-  "Access your business online",
+const plans = [
+  { name: "Starter", price: "15,000", desc: "For small shops starting out", items: ["1 sales register", "Up to 500 products", "2 staff accounts", "Daily sales reports"] },
+  { name: "Business", price: "35,000", desc: "For growing businesses", items: ["3 sales registers", "Unlimited products", "15 staff accounts", "Inventory & supplier tools", "Mobile Money payments"], featured: true },
+  { name: "Enterprise", price: "Custom", desc: "For multi-branch operations", items: ["Unlimited registers", "Multiple branches", "Unlimited staff", "Dedicated support", "Custom integrations"] },
 ];
 
-function Navbar() {
-  const [open, setOpen] = useState(false);
-
+function LandingPage() {
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8">
-        <a href="#" className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-700 text-white shadow-lg shadow-indigo-600/20">
-            <Layers3 size={23} />
-          </div>
-          <span className="text-xl font-bold tracking-tight text-slate-900">
-            Radi
-         
-          </span>
-        </a>
-
-        <div className="hidden items-center gap-8 md:flex">
-          <a href="#product" className="text-sm font-medium text-slate-600 hover:text-indigo-600">
-            Product
+    <div className="min-h-screen bg-background font-sans text-foreground">
+      <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+          <a href="#top" className="flex items-center gap-2 font-extrabold tracking-tight">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">R</span>
+            <span>Radi Solutions <span className="font-medium text-foreground/60">Rwanda</span></span>
           </a>
-          <a href="#features" className="text-sm font-medium text-slate-600 hover:text-indigo-600">
-            Features
-          </a>
-          <a href="#about" className="text-sm font-medium text-slate-600 hover:text-indigo-600">
-            About
-          </a>
-          <a href="#contact" className="text-sm font-medium text-slate-600 hover:text-indigo-600">
-            Contact
-          </a>
+          <nav className="hidden gap-8 text-sm font-medium md:flex">
+            <a href="#features" className="hover:opacity-70">Features</a>
+            <a href="#industries" className="hover:opacity-70">Industries</a>
+            <a href="#pricing" className="hover:opacity-70">Pricing</a>
+            <a href="#contact" className="hover:opacity-70">Contact</a>
+          </nav>
+          <a href="#contact" className={btn + " px-5 py-2.5"}>Book a demo</a>
         </div>
+      </header>
 
-        <a
-          href="#contact"
-          className="hidden items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 md:flex"
-        >
-          Get a demo <ArrowUpRight size={16} />
-        </a>
-
-        <button
-          onClick={() => setOpen(!open)}
-          className="rounded-xl p-2 text-slate-700 transition hover:bg-slate-100 md:hidden"
-          aria-label="Toggle navigation"
-          aria-expanded={open}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </nav>
-
-      {open && (
-        <div className="border-t border-slate-100 bg-white px-6 py-5 md:hidden">
-          <div className="flex flex-col gap-5">
-            {["Product", "Features", "About", "Contact"].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                onClick={() => setOpen(false)}
-                className="font-medium text-slate-700"
-              >
-                {item}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => setOpen(false)}
-              className="rounded-xl bg-indigo-600 px-5 py-3 text-center font-semibold text-white"
-            >
-              Get a demo
-            </a>
-          </div>
-        </div>
-      )}
-    </header>
-  );
-}
-
-function DashboardPreview() {
-  return (
-    <div className="relative mx-auto w-full max-w-2xl">
-      <div className="absolute -inset-5 rounded-[2rem] bg-indigo-500/20 blur-3xl" />
-
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-          <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-indigo-600 p-2 text-white">
-              <Store size={17} />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-slate-900">Restaurant Dashboard</p>
-              <p className="text-xs text-slate-400">Business overview</p>
-            </div>
-          </div>
-          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-600">
-            Live overview
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 p-5 sm:grid-cols-3">
-          {[
-            ["Total Sales", "RWF 845,000", "+12.5%"],
-            ["Orders", "128", "+8.2%"],
-            ["Products", "64", "In inventory"],
-          ].map(([label, value, change]) => (
-            <div key={label} className="rounded-xl border border-slate-100 bg-slate-50 p-3 sm:p-4">
-              <p className="text-xs text-slate-500">{label}</p>
-              <p className="mt-2 text-lg font-bold text-slate-900">{value}</p>
-              <p className="mt-1 text-xs text-emerald-600">{change}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid gap-4 px-5 pb-5 sm:grid-cols-5">
-          <div className="rounded-xl border border-slate-100 p-4 sm:col-span-3">
-            <div className="mb-5 flex items-center justify-between">
-              <p className="text-sm font-bold text-slate-800">Sales overview</p>
-              <span className="text-xs text-slate-400">This week</span>
-            </div>
-
-            <div className="flex h-32 items-end justify-between gap-2">
-              {[40, 65, 48, 82, 58, 95, 72].map((height, i) => (
-                <div key={i} className="flex h-full flex-1 items-end">
-                  <div
-                    style={{ height: `${height}%` }}
-                    className={`w-full rounded-t-md ${
-                      i === 5 ? "bg-indigo-600" : "bg-indigo-100"
-                    }`}
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="mt-3 flex justify-between text-[10px] text-slate-400">
-              {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
-                <span key={day}>{day}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-100 p-4 sm:col-span-2">
-            <p className="text-sm font-bold text-slate-800">Recent orders</p>
-            <div className="mt-4 space-y-4">
-              {[
-                ["#ORD-1024", "Completed"],
-                ["#ORD-1023", "Preparing"],
-                ["#ORD-1022", "Completed"],
-              ].map(([order, status]) => (
-                <div key={order} className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-slate-600">{order}</span>
-                  <span className={`rounded-md px-2 py-1 text-[10px] ${
-                    status === "Completed"
-                      ? "bg-emerald-50 text-emerald-600"
-                      : "bg-amber-50 text-amber-600"
-                  }`}>
-                    {status}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="border-t border-slate-100 bg-slate-50 px-5 py-3 text-center text-xs text-slate-400">
-          Illustrative dashboard preview
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="relative overflow-hidden bg-slate-950">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.24),transparent_45%),linear-gradient(135deg,#080d20_0%,#111a35_55%,#101827_100%)]" />
-      <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-indigo-600/20 blur-[100px]" />
-      <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-blue-500/20 blur-[100px]" />
-
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
+      <section id="top" className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 lg:grid-cols-2 lg:py-28">
         <div>
-          {/* <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-white/[0.06] px-4 py-2 text-xs font-semibold tracking-wide text-indigo-200 shadow-inner shadow-white/[0.04] sm:text-sm">
-            <Zap size={15} />
-            Smarter technology for growing businesses
-          </div> */}
-
-          <h1 className="max-w-xl text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
-            Run your business.
-            <span className="block bg-gradient-to-r from-indigo-300 via-violet-300 to-sky-300 bg-clip-text text-transparent">Grow with confidence.</span>
+          <span className="inline-block rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-widest">Made in Kigali 🇷🇼</span>
+          <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
+            Sell more. <br />Track everything. <br /><span className="text-primary">Grow faster.</span>
           </h1>
-
-          <p className="mt-6 max-w-lg text-lg leading-8 text-slate-300">
-            Raditech helps restaurants and growing businesses simplify daily
-            operations with practical, reliable cloud-based technology.
+          <p className="mt-6 max-w-lg text-lg text-foreground/70">
+            Radi Solutions gives Rwandan businesses one simple POS system for sales, inventory, staff and reports — on any device.
           </p>
-
-          <div className="mt-9 flex flex-wrap gap-4">
-            <a
-              href="#contact"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 px-6 py-4 font-semibold text-white shadow-lg shadow-indigo-950/30 transition hover:-translate-y-0.5 hover:from-indigo-400 hover:to-violet-500"
-            >
-              Get started <ArrowRight size={18} />
-            </a>
-            <a
-              href="#product"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-4 font-semibold text-white transition hover:border-white/30 hover:bg-white/10"
-            >
-              Explore our product
-            </a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#contact" className={btn}>Get started <ArrowRight className="h-4 w-4" /></a>
+            <a href="#features" className="inline-flex items-center rounded-full border border-foreground px-6 py-3 text-sm font-semibold hover:bg-foreground hover:text-background">See features</a>
           </div>
-
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-400">
-            <span className="flex items-center gap-2"><Check size={16} className="text-emerald-400" /> Cloud-based access</span>
-            <span className="flex items-center gap-2"><Check size={16} className="text-emerald-400" /> Easy to use</span>
+          <div className="mt-10 flex gap-10">
+            {[["500+", "Businesses"], ["24/7", "Support"], ["99.9%", "Uptime"]].map(([n, l]) => (
+              <div key={l}><div className="text-3xl font-extrabold">{n}</div><div className="text-sm text-foreground/60">{l}</div></div>
+            ))}
           </div>
         </div>
+        <Mockup />
+      </section>
 
-        <DashboardPreview />
-      </div>
-    </section>
-  );
-}
-
-function ProductSection() {
-  return (
-    <section id="product" className="relative overflow-hidden bg-white py-20 sm:py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2 lg:px-8">
-        <div>
-          <span className="text-sm font-bold uppercase tracking-widest text-indigo-600">
-            Our product
-          </span>
-          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-            Everything your restaurant needs, in one place.
-          </h2>
-          <p className="mt-6 leading-8 text-slate-600">
-            Meet Raditech POS, a cloud-based point-of-sale solution designed
-            to help restaurants and coffee shops manage their daily operations
-            without unnecessary complexity.
-          </p>
-
-          <div className="mt-8 space-y-4">
-            {benefits.map((benefit) => (
-              <div key={benefit} className="flex items-center gap-3">
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
-                  <Check size={15} />
-                </div>
-                <span className="text-sm font-medium text-slate-700">{benefit}</span>
+      <section id="features" className="bg-ink py-24 text-primary-foreground">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Everything in one place</p>
+          <h2 className="mt-3 max-w-2xl text-4xl font-extrabold tracking-tight">All the tools your business needs to run smoothly</h2>
+          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-primary-foreground/10 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((f) => (
+              <div key={f.title} className="bg-ink p-7">
+                <f.icon className="h-7 w-7 text-primary" />
+                <h3 className="mt-5 font-bold">{f.title}</h3>
+                <p className="mt-2 text-sm text-primary-foreground/65">{f.text}</p>
               </div>
             ))}
           </div>
-
-          <a href="#features" className="mt-9 inline-flex items-center gap-2 font-semibold text-indigo-600 hover:text-indigo-700">
-            Discover all features <ArrowRight size={17} />
-          </a>
         </div>
+      </section>
 
-        <div className="relative lg:pl-4">
-          <div className="absolute -inset-5 rounded-3xl bg-indigo-100/70 blur-2xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 p-6 text-white shadow-2xl shadow-indigo-950/20 sm:p-9">
-            <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-indigo-500/15 blur-3xl" />
-            <div className="relative">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-slate-400">Raditech POS</p>
-                <h3 className="mt-1 text-2xl font-bold">Your business, connected.</h3>
+      <section id="industries" className="mx-auto max-w-6xl px-5 py-24">
+        <h2 className="text-center text-4xl font-extrabold tracking-tight">Built for every kind of business</h2>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: Store, t: "Supermarkets & shops" },
+            { icon: UtensilsCrossed, t: "Restaurants & bars" },
+            { icon: Pill, t: "Pharmacies" },
+            { icon: Shirt, t: "Boutiques & retail" },
+          ].map((i) => (
+            <div key={i.t} className="group rounded-2xl border p-8 transition hover:border-primary">
+              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                <i.icon className="h-7 w-7" />
               </div>
-              <MonitorSmartphone size={35} className="text-indigo-400" />
+              <h3 className="mt-6 text-lg font-bold">{i.t}</h3>
             </div>
+          ))}
+        </div>
+      </section>
 
-            <div className="mt-10 grid grid-cols-2 gap-3">
-              {[
-                [ShoppingBag, "Orders"],
-                [Package, "Inventory"],
-                [BarChart3, "Reports"],
-                [Users, "Staff"],
-              ].map(([Icon, label]) => (
-                <div key={label} className="rounded-2xl border border-white/[0.08] bg-white/[0.045] p-5 transition hover:bg-white/[0.08]">
-                  <Icon size={25} className="text-indigo-400" />
-                  <p className="mt-4 font-semibold">{label}</p>
-                  <p className="mt-1 text-xs text-slate-400">Manage with ease</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-5 flex items-center gap-3 rounded-2xl border border-indigo-300/15 bg-gradient-to-r from-indigo-600 to-violet-600 p-4 shadow-lg shadow-indigo-950/20">
-              <Cloud size={24} />
-              <div>
-                <p className="text-sm font-semibold">Access your POS online</p>
-                <p className="text-xs text-indigo-100">Your business operations in one platform</p>
+      <section id="pricing" className="border-t bg-muted/50 py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="text-center text-4xl font-extrabold tracking-tight">Simple, honest pricing</h2>
+          <p className="mt-3 text-center text-foreground/60">Monthly prices in Rwandan Francs. No setup fees.</p>
+          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+            {plans.map((p) => (
+              <div key={p.name} className={"rounded-3xl p-8 " + (p.featured ? "bg-ink text-primary-foreground shadow-2xl lg:-translate-y-3" : "border bg-background")}>
+                {p.featured && <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">Most popular</span>}
+                <h3 className="mt-4 text-xl font-bold">{p.name}</h3>
+                <p className="text-sm opacity-60">{p.desc}</p>
+                <div className="mt-6 text-4xl font-extrabold">{p.price !== "Custom" && <span className="text-base font-semibold">RWF </span>}{p.price}{p.price !== "Custom" && <span className="text-base font-medium opacity-60">/mo</span>}</div>
+                <ul className="mt-6 space-y-3 text-sm">
+                  {p.items.map((it) => <li key={it} className="flex gap-2"><Check className="h-5 w-5 shrink-0 text-primary" />{it}</li>)}
+                </ul>
+                <a href="#contact" className={btn + " mt-8 w-full"}>Choose {p.name}</a>
               </div>
-            </div>
-            </div>
+            ))}
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-function FeaturesSection() {
-  return (
-    <section id="features" className="bg-gradient-to-b from-slate-50 to-white py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="text-sm font-bold uppercase tracking-widest text-indigo-600">
-            Powerful features
-          </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Simple tools. Better business management.
-          </h2>
-          <p className="mt-5 leading-7 text-slate-600">
-            The tools you need to keep your restaurant organized and make
-            informed business decisions.
-          </p>
+      <section id="contact" className="mx-auto max-w-6xl px-5 py-24">
+        <div className="grid gap-10 rounded-3xl bg-primary p-10 text-primary-foreground md:p-14 lg:grid-cols-2">
+          <div>
+            <h2 className="text-4xl font-extrabold tracking-tight">Ready to modernise your business?</h2>
+            <p className="mt-4 text-primary-foreground/85">Talk to our team for a free demo and on-site setup anywhere in Rwanda.</p>
+          </div>
+          <div className="space-y-4 font-medium">
+            <a href="tel:+250788000000" className="flex items-center gap-3"><Phone className="h-5 w-5" /> +250 788 000 000</a>
+            <a href="mailto:info@radisolutions.rw" className="flex items-center gap-3"><Mail className="h-5 w-5" /> info@radisolutions.rw</a>
+            <p className="flex items-center gap-3"><MapPin className="h-5 w-5" /> KG 7 Ave, Kigali, Rwanda</p>
+            <a href="mailto:info@radisolutions.rw?subject=Demo%20request" className="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold">Request a demo <ArrowRight className="h-4 w-4" /></a>
+          </div>
         </div>
+      </section>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(({ icon: Icon, title, description }) => (
-            <div
-              key={title}
-              className="group rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm shadow-slate-900/[0.025] transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/60"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white">
-                <Icon size={23} />
-              </div>
-              <h3 className="mt-6 text-lg font-bold text-slate-900">{title}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">{description}</p>
-              <a href="#contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600">
-                Learn more <ChevronRight size={16} />
-              </a>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function AboutSection() {
-  return (
-    <section id="about" className="bg-white py-20 sm:py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:px-8">
-        <div>
-          <span className="text-sm font-bold uppercase tracking-widest text-indigo-600">
-            Why Raditech
-          </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Technology should make business easier.
-          </h2>
-          <p className="mt-6 leading-8 text-slate-600">
-            We believe businesses deserve technology that solves real
-            operational problems. Our focus is on building practical digital
-            solutions that help teams work efficiently and businesses grow.
-          </p>
-          <p className="mt-4 leading-8 text-slate-600">
-            From managing everyday restaurant operations to understanding
-            business performance, Raditech brings essential tools together.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          {[
-            [Cloud, "Cloud-based", "Access your platform online"],
-            [ShieldCheck, "Reliable tools", "Organized business workflows"],
-            [MonitorSmartphone, "Easy access", "Designed for everyday use"],
-            [Layers3, "Connected operations", "Manage work in one platform"],
-          ].map(([Icon, title, desc]) => (
-            <div key={title} className="rounded-3xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-950/5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100/80 text-indigo-600"><Icon size={23} /></div>
-              <h3 className="mt-5 font-bold text-slate-900">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-500">{desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ContactSection() {
-  return (
-    <section id="contact" className="relative overflow-hidden bg-slate-950 py-20 sm:py-24">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.25),transparent_65%)]" />
-      <div className="relative mx-auto max-w-4xl px-6 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-950/40">
-          <ChefHat size={28} />
-        </div>
-        <h2 className="mt-7 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-          Ready to simplify your restaurant operations?
-        </h2>
-        <p className="mx-auto mt-6 max-w-2xl leading-8 text-slate-300">
-          Discover how Raditech POS can help your restaurant manage orders,
-          inventory and business performance more efficiently.
-        </p>
-        <a
-          href="mailto:YOUR-CONTACT-EMAIL"
-          className="mt-9 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 px-7 py-4 font-semibold text-white shadow-lg shadow-indigo-950/40 transition hover:-translate-y-0.5 hover:from-indigo-400 hover:to-violet-500"
-        >
-          Contact us <ArrowUpRight size={18} />
-        </a>
-      </div>
-    </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="border-t border-slate-800 bg-slate-950 py-8">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-6 sm:flex-row lg:px-8">
-        <a href="#" className="text-xl font-bold text-white">
-          Radi<span className="text-indigo-400">tech</span>.
-        </a>
-        <p className="text-center text-sm text-slate-400">
-          © {new Date().getFullYear()} Raditech. All rights reserved.
-        </p>
-        <div className="flex gap-6 text-sm text-slate-400">
-          <a href="#product" className="hover:text-white">Product</a>
-          <a href="#features" className="hover:text-white">Features</a>
-          <a href="#contact" className="hover:text-white">Contact</a>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-export default function LandingPage() {
-  return (
-    <div className="min-h-screen bg-white font-sans antialiased">
-      <Navbar />
-      <main>
-        <Hero />
-        <ProductSection />
-        <FeaturesSection />
-        <AboutSection />
-        <ContactSection />
-      </main>
-      <Footer />
+      <footer className="border-t py-8 text-center text-sm text-foreground/60">© {new Date().getFullYear()} Radi Solutions Rwanda. All rights reserved.</footer>
     </div>
   );
 }
+
+

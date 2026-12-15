@@ -27,7 +27,7 @@ function Pricing() {
               }`}
             >
               {p.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-orange-500 to-orange-700 px-3 py-1 text-xs font-semibold text-white">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#ed7950] px-3 py-1 text-xs font-semibold text-white">
                   Most popular
                 </span>
               )}
@@ -67,7 +67,7 @@ function Pricing() {
                 href="#top"
                 className={`mt-7 inline-flex justify-center rounded-xl px-5 py-3 text-sm font-semibold transition ${
                   p.popular
-                    ? "bg-gradient-to-r from-orange-500 to-orange-700 text-white shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50"
+                    ? "bg-[#ed7950] text-white shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50"
                     : "border border-gray-600 bg-gray-700 text-white hover:bg-gray-600"
                 }`}
               >

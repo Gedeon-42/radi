@@ -97,6 +97,7 @@ function StatCard({ stat }) {
 
   return (
     <div className="relative min-w-0 sm:hidden rounded-2xl border border-[#eaeae7] bg-white p-2">
+      
       <div className="mb-4 flex items-center justify-between">
         <div className={`flex h-8 w-8 items-center justify-center rounded-xl ${theme.icon}`}>
           <Icon size={20} />
@@ -143,7 +144,7 @@ function RevenueChart() {
   return (
     <div className="mt-7">
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <span className="text-[18px] font-bold text-[#202124]">
+        <span className="text-[18px] font-bold text-white">
           250000 Rwf
         </span>
         <span className="flex items-center gap-1 text-xs font-semibold text-green-600">
@@ -195,18 +196,18 @@ function RevenueChart() {
 
 function RevenueOverview() {
   return (
-    <section className="rounded-2xl border border-[#eaeae7] bg-white p-6">
+    <section className="rounded-2xl border border-[#eaeae7] bg-slate-800 p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-bold text-[#202124]">Revenue overview</h2>
+          <h2 className="font-bold text-white">Revenue overview</h2>
         
         </div>
 
-        <button className="flex items-center gap-2 rounded-lg border border-[#e8e8e4] px-3 py-2.5 text-xs text-gray-500 hover:bg-gray-50">
+        {/* <button className="flex items-center gap-2 rounded-lg border border-[#e8e8e4] px-3 py-2.5 text-xs text-gray-200 hover:bg-gray-50">
           <CalendarDays size={17} />
           Today
           <ChevronDown size={15} />
-        </button>
+        </button> */}
       </div>
 
       <RevenueChart />
@@ -222,9 +223,9 @@ function TableFloor() {
   };
 
   return (
-    <section className="rounded-2xl border border-[#eaeae7] bg-white p-6">
+    <section className="rounded-2xl border border-[#eaeae7] bg-slate-800 p-6">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-bold text-[#202124]">Table floor</h2>
+        <h2 className="font-bold text-white">Table floor</h2>
         <button className="flex items-center gap-1 text-xs font-semibold text-[#ed7958]">
           View floor <ArrowUpRight size={17} />
         </button>
@@ -234,19 +235,20 @@ function TableFloor() {
         Live status across your dining room
       </p>
 
-      <div className="my-7 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-500">
+      <div className="my-7 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-200">
         <span className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ed7958]" />
-          Occupied <b className="text-gray-700">9</b>
+          Occupied <b className="text-gray-700">2</b>
         </span>
         <span className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#83a98a]" />
           Available <b className="text-gray-700">3</b>
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#d9b36b]" />
-          Reserved <b className="text-gray-700">2</b>
+          <span className="h-2.5 w-2.5 rounded-full bg-[#e9d88f]" />
+          Reserved <b className="text-gray-700">3</b>
         </span>
+      
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -277,9 +279,9 @@ function TableFloor() {
 
 export default function Dashboard() {
   return (
-    <div className="bg-slate-600 rounded-lg  text-[#202124]">
+    <div className="bg-black rounded-lg  text-[#202124]">
     
-      <main className=" px-2  py-7 sm:px-2 lg:px-10">
+      <main className=" px-2   sm:px-2 lg:px-5">
         <div className="mx-auto max-w-[1600px]">
          
           {/* Dashboard statistics */}
@@ -290,7 +292,7 @@ export default function Dashboard() {
           </section>
 
           {/* Revenue chart and table floor */}
-          <section className="mb-6 grid grid-cols-1 gap-5 xl:grid-cols-[1.8fr_1.05fr]">
+          <section className="mb-6 grid grid-cols-2 gap-5 ">
             <RevenueOverview />
             <TableFloor />
           </section>
