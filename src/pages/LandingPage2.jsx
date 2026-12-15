@@ -8,6 +8,7 @@ import MultiBranch from "./Components/MultiBranch";
 import FAQ from "./Components/FAQ";
 import Pricing from "./Components/Pricing";
 import CTA from "./Components/CTA";
+import Industries from "./Industries";
 export default function LandingPage2() {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
@@ -16,8 +17,9 @@ export default function LandingPage2() {
         <Hero />
         {/* <LogoCloud /> */}
         <Features />
-        <HowItWorks />
-        <MultiBranch />
+        <Industries/>
+        {/* <HowItWorks /> */}
+        {/* <MultiBranch /> */}
         {/* <Testimonials /> */}
         <Pricing />
         <FAQ />
