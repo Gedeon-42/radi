@@ -7,7 +7,9 @@ import Logo from "./Logo";
 /* ================================ DATA ==================================== */
 const NAV_LINKS = [
   { label: "Features", href: "#features" },
-  { label: "How it works", href: "#how" },
+  { label: "Industries", href: "#industries" },
+  { label: "Setup", href: "#setup" },
+  { label: "Hardware", href: "#hardware" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
