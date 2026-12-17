@@ -279,7 +279,7 @@ function TableFloor() {
 
 export default function Dashboard() {
   return (
-    <div className="bg-black rounded-lg  text-[#202124]">
+    <div className="bg-black hidden lg:block rounded-lg  text-[#202124]">
     
       <main className=" px-2   sm:px-2 lg:px-5">
         <div className="mx-auto max-w-[1600px]">

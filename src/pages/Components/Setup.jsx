@@ -44,10 +44,10 @@ function Setup() {
                   <div className="grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-primary">
                     <step.icon className="h-6 w-6" />
                   </div>
-                  <span className="text-5xl font-extrabold leading-none text-foreground/10">{step.number}</span>
+                  <span className="text-5xl font-extrabold leading-none text-foreground/40">{step.number}</span>
                 </div>
                 <h3 className="mt-8 text-xl font-bold">{step.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/65">{step.text}</p>
+                <p className="mt-3  leading-relaxed text-slate-800">{step.text}</p>
               </article>
             ))}
           </div>

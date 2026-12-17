@@ -24,7 +24,7 @@ function Navbar() {
     
          <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Logo/>
-          <nav className="hidden gap-8 text-sm font-medium md:flex">
+          <nav className="hidden gap-8 font-medium md:flex">
           
               {NAV_LINKS.map((l) => (
             <a

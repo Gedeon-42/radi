@@ -86,7 +86,10 @@ function Hero() {
           ))}
         </div> */}
       </div>
-      <Dashboard />
+    
+<Dashboard />
+      
+      
     </section>
   );
 }
